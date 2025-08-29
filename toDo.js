@@ -9,16 +9,20 @@ function showMenu(){
     console.log("4. exit ");
     return prompt("choose an option!");
 }
+
 function addTasks(){
     let newTask = prompt("enter your task ");
     if (newTask.trim() === ""){
         console.log("task cannot be empty");
         return;
     }
+    tasks.push(newTask); 
     console.log(`added "${newTask}" to your task list.`);
+} 
+
 function viewTasks(){
     console.log("\n your tasks:");
-    if (tasks.length ===0){
+    if (tasks.length === 0){
         console.log("no task yet.");
     }else{
         tasks.forEach((task, index) =>{
@@ -26,7 +30,7 @@ function viewTasks(){
         });
     }
 }
-}
+
 function deleteTasks(){
     let index = parseInt(prompt("enter task number to delete: "));
     index = index -1;
@@ -34,10 +38,11 @@ function deleteTasks(){
     if (isNaN(index) || index <0 || index >= tasks.length){
         console.log ("invalid task id ")
     }else {
-        let removed =  task.splice (index -1,1);
-        console.log(`Deleted: "${removed [0]}"`);
+        let removed = tasks.splice(index, 1); // Fix task to tasks and correct splice index
+        console.log(`Deleted: "${removed[0]}"`);
     }
 }
+
 function toDOApp(){
     console.log("welcome to your TO-DO List!");
     while(true){
@@ -56,9 +61,10 @@ function toDOApp(){
             case "4":
                 console.log("ciao");
                 return;
-                default:
-                    console.log("invalid option, choose from 1-4.");
+            default:
+                console.log("invalid option, choose from 1-4.");
         }
     }
 }
+
 toDOApp();
